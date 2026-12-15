@@ -1,6 +1,6 @@
 context:
   name: perspective
-  version: "5.12.0"
+  version: "5.13.0"
 
 package:
   name: ${{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://github.com/finos/perspective/releases/download/v${{ version }}/perspective_python-${{ version }}.tar.gz
-  sha256: 53d703e5691b1f43503b09f81975da8f51fcb6e9286d875cc144c0ddd1be563c
+  sha256: ddb24dbc1f14a5928a08a01951f0ccaa3b8e910908827fa642ab54233f99b9ce
 
 build:
   number: 0
