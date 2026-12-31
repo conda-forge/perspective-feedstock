@@ -3,6 +3,19 @@ set -ex
 
 export PYO3_PYTHON="$PYTHON"
 
+# Set what the rust_<platform> activation script would for this native build.
+export RUSTC="$BUILD_PREFIX/bin/rustc"
+export CARGO="$BUILD_PREFIX/bin/cargo"
+export CARGO_HOME="$BUILD_PREFIX/.cargo"
+rust_host=$("$RUSTC" -vV | sed -n 's/^host: //p' | tr 'a-z-' 'A-Z_')
+export "CARGO_TARGET_${rust_host}_LINKER=$CC"
+export CARGO_BUILD_RUSTFLAGS="-C link-arg=-Wl,-rpath,$PREFIX/lib"
+if [[ "${target_platform}" == linux-* ]]; then
+  export CARGO_BUILD_RUSTFLAGS="$CARGO_BUILD_RUSTFLAGS -C link-arg=-Wl,-rpath-link,$PREFIX/lib"
+else
+  export CARGO_BUILD_RUSTFLAGS="$CARGO_BUILD_RUSTFLAGS -C link-arg=-Wl,-headerpad_max_install_names -C link-arg=-Wl,-dead_strip_dylibs"
+fi
+
 # NOTE(tomjakubowski): don't understand why it's needed to set PKG_CONFIG_PATH.
 # this directory is already present in pkg-config's config path as reported by
 # `pkg-config --variable pc_path pkg-config` in a --debug build environment.
