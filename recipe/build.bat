@@ -5,6 +5,8 @@ set "_CL_=/MD"
 
 set PSP_ARCH=x86_64
 set "PYO3_PYTHON=%PYTHON%"
+set "RUSTC=%BUILD_PREFIX%\Library\bin\rustc.exe"
+set "CARGO=%BUILD_PREFIX%\Library\bin\cargo.exe"
 set "CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_OPT_LEVEL=3"
 set "CMAKE_TOOLCHAIN_FILE=%RECIPE_DIR%\windows-toolchain.cmake"
 set "CMAKE_ARGS=%CMAKE_ARGS% -Dxsimd_SOURCE=SYSTEM"
